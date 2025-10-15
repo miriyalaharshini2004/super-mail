@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Mall - Your Shopping Destination</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h1>Super Mall</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#home" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#shops" class="nav-link">Shops</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#offers" class="nav-link">Offers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#categories" class="nav-link">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#floors" class="nav-link">Floor Directory</a>
+                    </li>
+                    <li class="nav-item admin-dropdown">
+                        <div class="admin-dropdown-toggle" onclick="toggleAdminDropdown()">
+                            <i class="fas fa-user-shield"></i>
+                            <span>Admin</span>
+                            <i class="fas fa-chevron-down dropdown-arrow"></i>
+                        </div>
+                        <div class="admin-dropdown-menu" id="adminDropdownMenu">
+                            <a href="admin/login.html" class="dropdown-item">
+                                <i class="fas fa-sign-in-alt"></i>
+                                Login
+                            </a>
+                            <a href="admin/dashboard.html" class="dropdown-item">
+                                <i class="fas fa-tachometer-alt"></i>
+                                Dashboard
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" class="dropdown-item" onclick="logoutAdmin()">
+                                <i class="fas fa-sign-out-alt"></i>
+                                Logout
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>Welcome to Super Mall</h2>
+            <p>Discover amazing shops, great offers, and endless shopping possibilities</p>
+            <button class="cta-button" onclick="scrollToSection('shops')">Explore Shops</button>
+        </div>
+    </section>
+
+    <!-- Search and Filter Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search shops, products, or categories...">
+                <button onclick="performSearch()"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="filters">
+                <select id="categoryFilter" onchange="filterByCategory()">
+                    <option value="">All Categories</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="clothing">Clothing</option>
+                    <option value="food">Food & Beverages</option>
+                    <option value="books">Books</option>
+                    <option value="sports">Sports</option>
+                </select>
+                <select id="floorFilter" onchange="filterByFloor()">
+                    <option value="">All Floors</option>
+                    <option value="1">Floor 1</option>
+                    <option value="2">Floor 2</option>
+                    <option value="3">Floor 3</option>
+                    <option value="4">Floor 4</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shops Section -->
+    <section id="shops" class="shops-section">
+        <div class="container">
+            <h2>Our Shops</h2>
+            <div id="shopsContainer" class="shops-grid">
+                <!-- Shops will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Offers Section -->
+    <section id="offers" class="offers-section">
+        <div class="container">
+            <h2>Current Offers</h2>
+            <div id="offersContainer" class="offers-grid">
+                <!-- Offers will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="categories-section">
+        <div class="container">
+            <h2>Shop by Category</h2>
+            <div class="categories-grid">
+                <div class="category-card" onclick="filterByCategory('electronics')">
+                    <i class="fas fa-laptop"></i>
+                    <h3>Electronics</h3>
+                </div>
+                <div class="category-card" onclick="filterByCategory('clothing')">
+                    <i class="fas fa-tshirt"></i>
+                    <h3>Clothing</h3>
+                </div>
+                <div class="category-card" onclick="filterByCategory('food')">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Food & Beverages</h3>
+                </div>
+                <div class="category-card" onclick="filterByCategory('books')">
+                    <i class="fas fa-book"></i>
+                    <h3>Books</h3>
+                </div>
+                <div class="category-card" onclick="filterByCategory('sports')">
+                    <i class="fas fa-running"></i>
+                    <h3>Sports</h3>
+                </div>
+                <div class="category-card" onclick="filterByCategory('beauty')">
+                    <i class="fas fa-spa"></i>
+                    <h3>Beauty & Personal Care</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floor Directory Section -->
+    <section id="floors" class="floors-section">
+        <div class="container">
+            <h2>Floor Directory</h2>
+            <div class="floors-container">
+                <!-- Floor 1 -->
+                <div class="floor-card" data-floor="1">
+                    <div class="floor-header">
+                        <h3><i class="fas fa-layer-group"></i> Floor 1 - Fashion & Accessories</h3>
+                        <button class="floor-toggle" onclick="toggleFloor(1)">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div class="floor-content" id="floor-1-content">
+                        <div class="floor-categories">
+                            <div class="floor-category" onclick="filterByCategoryAndFloor('clothing', 1)">
+                                <i class="fas fa-tshirt"></i>
+                                <span>Clothing Stores</span>
+                                <small>Zara, H&M, Uniqlo</small>
+                            </div>
+                            <div class="floor-category" onclick="filterByCategoryAndFloor('shoes', 1)">
+                                <i class="fas fa-shoe-prints"></i>
+                                <span>Shoes & Footwear</span>
+                                <small>Nike, Adidas, Foot Locker</small>
+                            </div>
+                            <div class="floor-category" onclick="filterByCategoryAndFloor('accessories', 1)">
+                                <i class="fas fa-gem"></i>
+                                <span>Accessories</span>
+                                <small>Jewelry, Watches, Bags</small>
+                            </div>
+                            <div class="floor-category" onclick="filterByCategoryAndFloor('beauty', 1)">
+                                <i class="fas fa-spa"></i>
+                                <span>Beauty & Cosmetics</span>
+                                <small>Sephora, MAC, Lush</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floor 2 -->
+                <div class="floor-card" data-floor="2">
+                    <div class="floor-header">
+                        <h3><i class="fas fa-layer-group"></i> Floor 2 - Electronics & Home</h3>
+                        <button class="floor-toggle" onclick="toggleFloor(2)">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div class="floor-content" id="floor-2-content">
+                        <div class="floor-categories">
+                            <div class="floor-category" onclick="filterByCategoryAndFloor('electronics', 2)">
+                                <i class="fas fa-laptop"></i>
+                                <span>Electronics</span>
+                                <small>Apple Store, Samsung, Best Buy</small>
+                            </div>
+                            <div class="floor-category" onclick="filterByCategoryAndFloor('home', 2)">
+                                <i class="fas fa-home"></i>
+                                <span>Home & Living</span>
+                                <small>IKEA, Home Depot, Bed Bath & Beyond</small>
+                            </div>
+                            <div class="floor-category" onclick="filterByCategoryAndFloor('appliances', 2)">
+                                <i class="fas fa-blender"></i>
+                                <span>Appliances</span>
+                                <small>Best Buy, Sears, Lowe's</small>
+                            </div>
+                            <div class="floor-category" onclick="filterByCategoryAndFloor('gaming', 2)">
+                                <i class="fas fa-gamepad"></i>
+                                <span>Gaming</span>
+                                <small>GameStop, EB Games</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floor 3 -->
+                <div class="floor-card" data-floor="3">
+                    <div class="floor-header">
+                        <h3><i class="fas fa-layer-group"></i> Floor 3 - Food & Entertainment</h3>
+                        <button class="floor-toggle" onclick="toggleFloor(3)">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div class="floor-content" id="floor-3-content">
+                        <div class="floor-categories">
+                            <div class="floor-category" onclick="filterByCategoryAndFloor('food', 3)">
+                                <i class="fas fa-utensils"></i>
+                                <span>Restaurants</span>
+                                <small>McDonald's, KFC, Pizza Hut</small>
+                            </div>
+                            <div class="floor-category" onclick="filterByCategoryAndFloor('cafe', 3)">
+                                <i class="fas fa-coffee"></i>
+                                <span>Cafes & Bakeries</span>
+                                <small>Starbucks, Dunkin', Cinnabon</small>
+                            </div>
+                            <div class="floor-category" onclick="filterByCategoryAndFloor('entertainment', 3)">
+                                <i class="fas fa-film"></i>
+                                <span>Entertainment</span>
+                                <small>Cinema, Arcade, Bowling</small>
+                            </div>
+                            <div class="floor-category" onclick="filterByCategoryAndFloor('ice-cream', 3)">
+                                <i class="fas fa-ice-cream"></i>
+                                <span>Ice Cream & Desserts</span>
+                                <small>Baskin Robbins, Cold Stone</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floor 4 -->
+                <div class="floor-card" data-floor="4">
+                    <div class="floor-header">
+                        <h3><i class="fas fa-layer-group"></i> Floor 4 - Sports, Books & Services</h3>
+                        <button class="floor-toggle" onclick="toggleFloor(4)">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div class="floor-content" id="floor-4-content">
+                        <div class="floor-categories">
+                            <div class="floor-category" onclick="filterByCategoryAndFloor('sports', 4)">
+                                <i class="fas fa-running"></i>
+                                <span>Sports & Fitness</span>
+                                <small>Nike, Adidas, Sports Authority</small>
+                            </div>
+                            <div class="floor-category" onclick="filterByCategoryAndFloor('books', 4)">
+                                <i class="fas fa-book"></i>
+                                <span>Books & Stationery</span>
+                                <small>Barnes & Noble, Staples</small>
+                            </div>
+                            <div class="floor-category" onclick="filterByCategoryAndFloor('toys', 4)">
+                                <i class="fas fa-puzzle-piece"></i>
+                                <span>Toys & Games</span>
+                                <small>Toys R Us, GameStop</small>
+                            </div>
+                            <div class="floor-category" onclick="filterByCategoryAndFloor('services', 4)">
+                                <i class="fas fa-cogs"></i>
+                                <span>Services</span>
+                                <small>Bank, Post Office, Dry Cleaning</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Comparison Button -->
+    <div id="comparison-button" class="comparison-button" style="display: none;">
+        <button onclick="showComparison()" class="btn btn-primary">
+            <i class="fas fa-balance-scale"></i> Compare (<span id="comparison-count">0</span>)
+        </button>
+    </div>
+
+    <!-- Product Comparison Modal -->
+    <div id="comparison-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeComparisonModal()">&times;</span>
+            <h2>Product Comparison</h2>
+            <div id="comparison-content">
+                <!-- Comparison content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Super Mall</h3>
+                    <p>Your ultimate shopping destination with the best shops and offers.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#shops">Shops</a></li>
+                        <li><a href="#offers">Offers</a></li>
+                        <li><a href="admin/login.html">Admin Panel</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@supermall.com</p>
+                    <p>Phone: +1 234 567 890</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Super Mall. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/logging.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

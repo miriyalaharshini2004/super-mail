@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Icon Test Page</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .test-section {
+            margin: 20px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+        .test-item {
+            margin: 10px;
+            padding: 10px;
+            background: #f5f5f5;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .test-item:hover {
+            background: #e0e0e0;
+        }
+        .clicked {
+            background: #4CAF50 !important;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-section">
+        <h2>Icon Click Test</h2>
+        <p>Click on the items below to test if icons are working:</p>
+        
+        <div class="test-item" onclick="testClick('category-electronics')">
+            <i class="fas fa-laptop"></i> Electronics Category
+        </div>
+        
+        <div class="test-item" onclick="testClick('category-clothing')">
+            <i class="fas fa-tshirt"></i> Clothing Category
+        </div>
+        
+        <div class="test-item" onclick="testClick('nav-dashboard')">
+            <i class="fas fa-tachometer-alt"></i> Dashboard Navigation
+        </div>
+        
+        <div class="test-item" onclick="testClick('nav-shops')">
+            <i class="fas fa-store"></i> Shops Navigation
+        </div>
+        
+        <div class="test-item" onclick="testClick('comparison')">
+            <i class="fas fa-balance-scale"></i> Comparison Button
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h3>Test Results:</h3>
+        <div id="test-results"></div>
+    </div>
+
+    <script>
+        function testClick(element) {
+            console.log('Test click on:', element);
+            
+            // Add visual feedback
+            const clickedElement = event.target.closest('.test-item');
+            clickedElement.classList.add('clicked');
+            
+            // Show result
+            const results = document.getElementById('test-results');
+            const result = document.createElement('div');
+            result.textContent = `✓ ${element} clicked successfully at ${new Date().toLocaleTimeString()}`;
+            result.style.color = 'green';
+            results.appendChild(result);
+            
+            // Remove visual feedback after 1 second
+            setTimeout(() => {
+                clickedElement.classList.remove('clicked');
+            }, 1000);
+        }
+        
+        // Test event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Test page loaded');
+            
+            // Add event listeners to test items
+            const testItems = document.querySelectorAll('.test-item');
+            testItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    console.log('Event listener triggered for:', this.textContent.trim());
+                });
+            });
+            
+            console.log('Event listeners attached to', testItems.length, 'items');
+        });
+    </script>
+</body>
+</html>
